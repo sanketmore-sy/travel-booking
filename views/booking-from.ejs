@@ -1,0 +1,129 @@
+<%- include('partials/header') %>
+
+<div class="page-hero mini">
+  <div class="page-hero-content">
+    <h1>Book Your Tour</h1>
+    <p>Complete your booking in just a few steps</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="booking-form-layout">
+      <!-- FORM -->
+      <div class="bf-main">
+        <% if(error){ %><div class="alert-error"><i class="fas fa-exclamation-circle"></i> <%= error %></div><% } %>
+
+        <form action="/bookings" method="POST" class="bf-form">
+          <input type="hidden" name="tourId" value="<%= tour._id %>"/>
+
+          <div class="bf-section">
+            <div class="bf-section-title"><span>1</span> Traveler Information</div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Full Name *</label>
+                <input type="text" name="travelerName" required value="<%= currentUser.name %>" placeholder="As on ID"/>
+              </div>
+              <div class="form-group">
+                <label>Email Address *</label>
+                <input type="email" name="travelerEmail" required placeholder="your@email.com"/>
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Phone Number *</label>
+                <input type="tel" name="travelerPhone" required placeholder="+91 98765 43210"/>
+              </div>
+              <div class="form-group">
+                <label>City / Address</label>
+                <input type="text" name="travelerAddress" placeholder="Mumbai, Maharashtra"/>
+              </div>
+            </div>
+          </div>
+
+          <div class="bf-section">
+            <div class="bf-section-title"><span>2</span> Trip Details</div>
+            <div class="form-row-2">
+              <div class="form-group">
+                <label>Travel Start Date *</label>
+                <input type="date" name="bookingDate" required min="<%= new Date().toISOString().split('T')[0] %>"/>
+              </div>
+              <div class="form-group">
+                <label>Number of Persons *</label>
+                <select name="numberOfPersons" id="personCount" required onchange="calcTotal()">
+                  <% for(let i=1;i<=Math.min(tour.maxGroupSize,10);i++){ %>
+                    <option value="<%= i %>"><%= i %> Person<%= i>1?'s':'' %></option>
+                  <% } %>
+                </select>
+              </div>
+            </div>
+            <div class="price-calc">
+              <div class="pc-row"><span>Price per person</span><span>₹<%= tour.price.toLocaleString('en-IN') %></span></div>
+              <div class="pc-row"><span>Number of persons</span><span id="pc-persons">1</span></div>
+              <div class="pc-row pc-total"><span>Total Amount</span><span id="pc-total">₹<%= tour.price.toLocaleString('en-IN') %></span></div>
+            </div>
+          </div>
+
+          <div class="bf-section">
+            <div class="bf-section-title"><span>3</span> Payment Method</div>
+            <div class="payment-grid">
+              <label class="pay-opt"><input type="radio" name="paymentMethod" value="UPI" checked/><i class="fas fa-mobile-alt"></i> UPI</label>
+              <label class="pay-opt"><input type="radio" name="paymentMethod" value="Credit Card"/><i class="fas fa-credit-card"></i> Credit Card</label>
+              <label class="pay-opt"><input type="radio" name="paymentMethod" value="Debit Card"/><i class="fas fa-credit-card"></i> Debit Card</label>
+              <label class="pay-opt"><input type="radio" name="paymentMethod" value="Net Banking"/><i class="fas fa-university"></i> Net Banking</label>
+              <label class="pay-opt"><input type="radio" name="paymentMethod" value="Pay on Arrival"/><i class="fas fa-handshake"></i> Pay on Arrival</label>
+            </div>
+          </div>
+
+          <div class="bf-section">
+            <div class="bf-section-title"><span>4</span> Special Requests</div>
+            <div class="form-group">
+              <textarea name="specialRequests" rows="3" placeholder="Any dietary needs, accessibility requirements, or special requests..."></textarea>
+            </div>
+          </div>
+
+          <div class="bf-actions">
+            <a href="/tours/<%= tour._id %>" class="btn-outline-lg">← Back to Tour</a>
+            <button type="submit" class="btn-primary btn-lg"><i class="fas fa-check-circle"></i> Confirm Booking</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- SIDEBAR SUMMARY -->
+      <aside class="bf-sidebar">
+        <div class="bs-card">
+          <h3>Booking Summary</h3>
+          <img src="<%= tour.image %>" alt="<%= tour.name %>" class="bs-img" onerror="this.src='https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800'"/>
+          <h4><%= tour.name %></h4>
+          <p class="bs-dest"><i class="fas fa-map-marker-alt"></i> <%= tour.destination %></p>
+          <div class="bs-meta">
+            <span><i class="fas fa-clock"></i> <%= tour.duration %> Days</span>
+            <span><i class="fas fa-star"></i> <%= tour.rating %>/5</span>
+            <span><i class="fas fa-signal"></i> <%= tour.difficulty %></span>
+          </div>
+          <div class="bs-price-row">
+            <span>Per Person</span>
+            <strong>₹<%= tour.price.toLocaleString('en-IN') %></strong>
+          </div>
+          <div class="bs-trust">
+            <p><i class="fas fa-shield-alt"></i> Secure booking</p>
+            <p><i class="fas fa-undo"></i> Free cancellation (48hrs)</p>
+            <p><i class="fas fa-headset"></i> 24/7 support</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<script>
+const pricePerPerson = <%= tour.price %>;
+
+function calcTotal() {
+  const n = parseInt(document.getElementById('personCount').value);
+  document.getElementById('pc-persons').textContent = n;
+  document.getElementById('pc-total').textContent = '₹' + (pricePerPerson * n).toLocaleString('en-IN');
+}
+</script>
+
+<%- include('partials/footer') %>

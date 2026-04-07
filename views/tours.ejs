@@ -1,0 +1,108 @@
+<%- include('partials/header') %>
+
+<div class="page-hero mini">
+  <div class="page-hero-content">
+    <h1>Explore All Tours</h1>
+    <p>Find your perfect adventure from our curated collection</p>
+  </div>
+</div>
+
+<section class="tours-page-section">
+  <div class="container">
+    <div class="tours-page-layout">
+
+      <!-- SIDEBAR FILTERS -->
+      <aside class="filter-panel">
+        <div class="filter-header"><i class="fas fa-sliders-h"></i> Filter Tours</div>
+        <form action="/tours" method="GET" id="fForm">
+          <div class="filter-group">
+            <label>Search Destination</label>
+            <div class="filter-input-wrap"><i class="fas fa-search"></i>
+              <input type="text" name="search" placeholder="e.g. Goa, Manali..." value="<%= query.search||'' %>"/>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label>Category</label>
+            <div class="filter-radio-group">
+              <% ['All','Adventure','Beach','Cultural','Wildlife','Honeymoon','Family'].forEach(cat=>{ %>
+              <label class="radio-opt <%= (query.category||'All')===cat?'active':'' %>">
+                <input type="radio" name="category" value="<%= cat %>" <%= (query.category||'All')===cat?'checked':'' %> onchange="document.getElementById('fForm').submit()"/>
+                <%= cat %>
+              </label>
+              <% }) %>
+            </div>
+          </div>
+          <div class="filter-group">
+            <label>Max Duration</label>
+            <select name="duration" onchange="this.form.submit()">
+              <option value="">Any</option>
+              <option value="3" <%= query.duration==3?'selected':'' %>>Up to 3 days</option>
+              <option value="5" <%= query.duration==5?'selected':'' %>>Up to 5 days</option>
+              <option value="7" <%= query.duration==7?'selected':'' %>>Up to 7 days</option>
+              <option value="10" <%= query.duration==10?'selected':'' %>>Up to 10 days</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Max Budget (₹)</label>
+            <select name="maxPrice" onchange="this.form.submit()">
+              <option value="">Any</option>
+              <option value="15000" <%= query.maxPrice==15000?'selected':'' %>>Under ₹15,000</option>
+              <option value="25000" <%= query.maxPrice==25000?'selected':'' %>>Under ₹25,000</option>
+              <option value="40000" <%= query.maxPrice==40000?'selected':'' %>>Under ₹40,000</option>
+            </select>
+          </div>
+          <button type="submit" class="btn-filter">Apply Filters</button>
+          <a href="/tours" class="btn-filter-clear">Clear All</a>
+        </form>
+      </aside>
+
+      <!-- TOURS GRID -->
+      <div class="tours-main-panel">
+        <div class="tours-result-bar">
+          <strong><%= tours.length %></strong> tours found
+        </div>
+        <% if(tours.length===0){ %>
+          <div class="empty-box">
+            <i class="fas fa-search"></i>
+            <h3>No tours match your filters</h3>
+            <a href="/tours" class="btn-primary">Clear Filters</a>
+          </div>
+        <% } else { %>
+        <div class="tours-grid">
+          <% tours.forEach(tour=>{ %>
+          <div class="tour-card">
+            <div class="tc-img-wrap">
+              <img src="<%= tour.image %>" alt="<%= tour.name %>" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800'"/>
+              <div class="tc-overlay"></div>
+              <span class="tc-category"><%= tour.category %></span>
+              <div class="tc-quick-info">
+                <span><i class="fas fa-clock"></i> <%= tour.duration %> Days</span>
+                <span><i class="fas fa-users"></i> Max <%= tour.maxGroupSize %></span>
+              </div>
+            </div>
+            <div class="tc-body">
+              <div class="tc-rating">
+                <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <span><%= tour.rating %> (<%= tour.totalReviews %>)</span>
+              </div>
+              <h3><%= tour.name %></h3>
+              <p class="tc-dest"><i class="fas fa-map-marker-alt"></i> <%= tour.destination %></p>
+              <p class="tc-desc"><%= tour.description.substring(0,90) %>...</p>
+              <div class="tc-footer">
+                <div class="tc-price">
+                  <span class="price-from">From</span>
+                  <span class="price-val">₹<%= tour.price.toLocaleString('en-IN') %></span>
+                </div>
+                <a href="/tours/<%= tour._id %>" class="btn-card">View <i class="fas fa-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+          <% }) %>
+        </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

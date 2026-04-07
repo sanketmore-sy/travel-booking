@@ -1,0 +1,120 @@
+<%- include('partials/header') %>
+
+<div class="tour-detail-hero" style="background-image:url('<%= tour.image %>')">
+  <div class="tdh-overlay"></div>
+  <div class="tdh-content container">
+    <div class="breadcrumb"><a href="/">Home</a> <i class="fas fa-chevron-right"></i> <a href="/tours">Tours</a> <i class="fas fa-chevron-right"></i> <%= tour.name %></div>
+    <span class="tc-category"><%= tour.category %></span>
+    <h1><%= tour.name %></h1>
+    <div class="tdh-meta">
+      <span><i class="fas fa-map-marker-alt"></i> <%= tour.destination %></span>
+      <span><i class="fas fa-clock"></i> <%= tour.duration %> Days</span>
+      <span><i class="fas fa-users"></i> Max <%= tour.maxGroupSize %></span>
+      <span><i class="fas fa-star"></i> <%= tour.rating %> (<%= tour.totalReviews %> reviews)</span>
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="tour-detail-layout">
+      <!-- LEFT -->
+      <div class="td-main">
+        <div class="td-section">
+          <h2>About This Tour</h2>
+          <p class="td-description"><%= tour.description %></p>
+        </div>
+
+        <% if(tour.highlights && tour.highlights.length){ %>
+        <div class="td-section">
+          <h2><i class="fas fa-binoculars"></i> Tour Highlights</h2>
+          <ul class="td-list highlights-list">
+            <% tour.highlights.forEach(h=>{ %><li><i class="fas fa-check-circle"></i> <%= h %></li><% }) %>
+          </ul>
+        </div>
+        <% } %>
+
+        <div class="td-includes-grid">
+          <% if(tour.includes && tour.includes.length){ %>
+          <div class="td-section includes-box">
+            <h3><i class="fas fa-plus-circle green"></i> Included</h3>
+            <ul class="td-list">
+              <% tour.includes.forEach(i=>{ %><li><i class="fas fa-check"></i> <%= i %></li><% }) %>
+            </ul>
+          </div>
+          <% } %>
+          <% if(tour.excludes && tour.excludes.length){ %>
+          <div class="td-section excludes-box">
+            <h3><i class="fas fa-minus-circle red"></i> Not Included</h3>
+            <ul class="td-list">
+              <% tour.excludes.forEach(e=>{ %><li><i class="fas fa-times"></i> <%= e %></li><% }) %>
+            </ul>
+          </div>
+          <% } %>
+        </div>
+      </div>
+
+      <!-- RIGHT: BOOKING CARD -->
+      <aside class="td-sidebar">
+        <div class="booking-card-sticky">
+          <div class="bc-price-row">
+            <div>
+              <span class="bc-label">Starting from</span>
+              <div class="bc-price">₹<%= tour.price.toLocaleString('en-IN') %><span>/person</span></div>
+            </div>
+            <div class="bc-rating-badge"><i class="fas fa-star"></i> <%= tour.rating %></div>
+          </div>
+          <div class="bc-details">
+            <div class="bc-row"><i class="fas fa-clock"></i><span><strong><%= tour.duration %> Days</strong> Duration</span></div>
+            <div class="bc-row"><i class="fas fa-users"></i><span><strong>Max <%= tour.maxGroupSize %></strong> Group size</span></div>
+            <div class="bc-row"><i class="fas fa-signal"></i><span><strong><%= tour.difficulty %></strong> Difficulty</span></div>
+            <div class="bc-row"><i class="fas fa-tag"></i><span><strong><%= tour.category %></strong> Category</span></div>
+          </div>
+          <% if(currentUser){ %>
+            <a href="/bookings/new/<%= tour._id %>" class="btn-book-now">
+              <i class="fas fa-calendar-check"></i> Book This Tour
+            </a>
+          <% } else { %>
+            <a href="/auth/login" class="btn-book-now">
+              <i class="fas fa-sign-in-alt"></i> Login to Book
+            </a>
+            <p class="bc-register-note">No account? <a href="/auth/register">Register free</a></p>
+          <% } %>
+          <div class="bc-assurance">
+            <p><i class="fas fa-shield-alt"></i> Free cancellation (48hrs notice)</p>
+            <p><i class="fas fa-lock"></i> Secure & encrypted booking</p>
+            <p><i class="fas fa-headset"></i> 24/7 support included</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- RELATED -->
+    <% if(related.length){ %>
+    <div class="related-section">
+      <h2>You Might Also Like</h2>
+      <div class="tours-grid tours-grid-3">
+        <% related.forEach(t=>{ %>
+        <div class="tour-card">
+          <div class="tc-img-wrap">
+            <img src="<%= t.image %>" alt="<%= t.name %>" onerror="this.src='https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800'"/>
+            <div class="tc-overlay"></div>
+            <span class="tc-category"><%= t.category %></span>
+          </div>
+          <div class="tc-body">
+            <h3><%= t.name %></h3>
+            <p class="tc-dest"><i class="fas fa-map-marker-alt"></i> <%= t.destination %></p>
+            <div class="tc-footer">
+              <span class="price-val">₹<%= t.price.toLocaleString('en-IN') %></span>
+              <a href="/tours/<%= t._id %>" class="btn-card">View <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

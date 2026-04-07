@@ -1,0 +1,57 @@
+<%- include('partials/header') %>
+
+<div class="page-hero mini">
+  <div class="page-hero-content">
+    <h1>My Bookings</h1>
+    <p>Manage all your travel adventures</p>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <% if(bookings.length===0){ %>
+      <div class="empty-box">
+        <i class="fas fa-suitcase-rolling"></i>
+        <h3>No bookings yet!</h3>
+        <p>Start exploring and book your first adventure.</p>
+        <a href="/tours" class="btn-primary">Explore Tours</a>
+      </div>
+    <% } else { %>
+      <div class="mb-list">
+        <% bookings.forEach(b=>{ %>
+        <div class="mb-card">
+          <img src="<%= b.tour.image %>" alt="<%= b.tour.name %>" class="mb-img" onerror="this.src='https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800'"/>
+          <div class="mb-info">
+            <div class="mb-top">
+              <div>
+                <h3><%= b.tour.name %></h3>
+                <p class="mb-dest"><i class="fas fa-map-marker-alt"></i> <%= b.tour.destination %></p>
+              </div>
+              <span class="status-pill status-<%= b.bookingStatus.toLowerCase() %>"><%= b.bookingStatus %></span>
+            </div>
+            <div class="mb-meta">
+              <span><i class="fas fa-hashtag"></i> <%= b.bookingId %></span>
+              <span><i class="fas fa-calendar"></i> <%= new Date(b.bookingDate).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}) %></span>
+              <span><i class="fas fa-users"></i> <%= b.numberOfPersons %> Person<%= b.numberOfPersons>1?'s':'' %></span>
+              <span><i class="fas fa-clock"></i> <%= b.tour.duration %> Days</span>
+            </div>
+            <div class="mb-footer">
+              <div class="mb-price">Total: <strong>₹<%= b.totalPrice.toLocaleString('en-IN') %></strong></div>
+              <div class="mb-actions">
+                <a href="/bookings/<%= b._id %>" class="btn-outline-sm">View Details</a>
+                <% if(b.bookingStatus==='Confirmed'||b.bookingStatus==='Pending'){ %>
+                  <form action="/bookings/<%= b._id %>/cancel" method="POST" style="display:inline" onsubmit="return confirm('Cancel booking?')">
+                    <button class="btn-danger-sm">Cancel</button>
+                  </form>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

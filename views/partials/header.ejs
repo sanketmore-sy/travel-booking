@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title><%= title %> | WanderVista</title>
+  <link rel="stylesheet" href="/css/style.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <div class="nav-container">
+    <a href="/" class="nav-logo">
+      <span class="logo-icon"><i class="fas fa-paper-plane"></i></span>
+      Wander<em>Vista</em>
+    </a>
+    <button class="nav-burger" onclick="toggleNav()" id="burger">
+      <span></span><span></span><span></span>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="/">Home</a></li>
+      <li><a href="/tours">Tours</a></li>
+      <% if(currentUser){ %>
+        <li><a href="/bookings">My Bookings</a></li>
+        <li class="nav-user-info">
+          <span class="nav-avatar"><%= currentUser.name.charAt(0).toUpperCase() %></span>
+          <span class="nav-name"><%= currentUser.name.split(' ')[0] %></span>
+        </li>
+        <li><a href="/auth/logout" class="btn-nav-outline">Logout</a></li>
+      <% } else { %>
+        <li><a href="/auth/login" class="btn-nav-outline">Login</a></li>
+        <li><a href="/auth/register" class="btn-nav-fill">Sign Up</a></li>
+      <% } %>
+    </ul>
+  </div>
+</nav>
+<main>

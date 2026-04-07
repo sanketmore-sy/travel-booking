@@ -1,0 +1,71 @@
+<%- include('partials/header') %>
+
+<div class="auth-page">
+  <div class="auth-container">
+    <div class="auth-visual">
+      <div class="av-content">
+        <h2>Join 50,000+ Travelers!</h2>
+        <p>Create your free account and start exploring the world's most beautiful destinations.</p>
+        <div class="av-features">
+          <p><i class="fas fa-check-circle"></i> Free account, always</p>
+          <p><i class="fas fa-check-circle"></i> Instant booking confirmation</p>
+          <p><i class="fas fa-check-circle"></i> Exclusive member offers</p>
+        </div>
+      </div>
+    </div>
+    <div class="auth-form-side">
+      <div class="auth-logo"><a href="/">Wander<em>Vista</em></a></div>
+      <h2>Create Account</h2>
+      <p class="auth-sub">Already have an account? <a href="/auth/login">Sign in</a></p>
+      <% if(error){ %><div class="alert-error"><i class="fas fa-exclamation-circle"></i> <%= error %></div><% } %>
+      <form action="/auth/register" method="POST" class="auth-form">
+        <div class="form-group">
+          <label>Full Name</label>
+          <div class="input-icon-wrap"><i class="fas fa-user"></i>
+            <input type="text" name="name" required placeholder="John Doe" minlength="2"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <div class="input-icon-wrap"><i class="fas fa-envelope"></i>
+            <input type="email" name="email" required placeholder="your@email.com"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Phone Number</label>
+          <div class="input-icon-wrap"><i class="fas fa-phone"></i>
+            <input type="tel" name="phone" placeholder="+91 98765 43210"/>
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label>Password</label>
+            <div class="input-icon-wrap"><i class="fas fa-lock"></i>
+              <input type="password" name="password" id="pwd1" required minlength="6" placeholder="Min 6 characters"/>
+              <button type="button" class="pwd-toggle" onclick="togglePwd('pwd1','eye1')"><i id="eye1" class="fas fa-eye"></i></button>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Confirm Password</label>
+            <div class="input-icon-wrap"><i class="fas fa-lock"></i>
+              <input type="password" name="confirmPassword" id="pwd2" required placeholder="Repeat password"/>
+              <button type="button" class="pwd-toggle" onclick="togglePwd('pwd2','eye2')"><i id="eye2" class="fas fa-eye"></i></button>
+            </div>
+          </div>
+        </div>
+        <button type="submit" class="btn-auth">Create Account <i class="fas fa-arrow-right"></i></button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+function togglePwd(id, eyeId) {
+  const f = document.getElementById(id);
+  const e = document.getElementById(eyeId);
+  f.type = f.type === 'password' ? 'text' : 'password';
+  e.className = f.type === 'password' ? 'fas fa-eye' : 'fas fa-eye-slash';
+}
+</script>
+
+<%- include('partials/footer') %>

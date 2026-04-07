@@ -1,0 +1,166 @@
+<%- include('partials/header') %>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-slider">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1600&auto=format&fit=crop')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?w=1600&auto=format&fit=crop')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1564507592333-c60657eea523?w=1600&auto=format&fit=crop')"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow"><span></span> Trusted by 50,000+ Travelers</p>
+    <h1>Discover Your<br/><em>Next Adventure</em></h1>
+    <p class="hero-sub">Handcrafted journeys to the world's most breathtaking destinations. Your dream trip, perfectly planned.</p>
+    <form class="hero-search" action="/tours" method="GET">
+      <div class="hs-field">
+        <i class="fas fa-search"></i>
+        <input type="text" name="search" placeholder="Where do you want to go?"/>
+      </div>
+      <div class="hs-field">
+        <i class="fas fa-compass"></i>
+        <select name="category">
+          <option value="">All Categories</option>
+          <option value="Adventure">Adventure</option>
+          <option value="Beach">Beach</option>
+          <option value="Cultural">Cultural</option>
+          <option value="Wildlife">Wildlife</option>
+          <option value="Honeymoon">Honeymoon</option>
+          <option value="Family">Family</option>
+        </select>
+      </div>
+      <button type="submit" class="btn-hero-search">Search <i class="fas fa-arrow-right"></i></button>
+    </form>
+    <div class="hero-tags">
+      <a href="/tours?category=Beach"><i class="fas fa-umbrella-beach"></i> Beach</a>
+      <a href="/tours?category=Adventure"><i class="fas fa-mountain"></i> Adventure</a>
+      <a href="/tours?category=Cultural"><i class="fas fa-landmark"></i> Cultural</a>
+      <a href="/tours?category=Wildlife"><i class="fas fa-paw"></i> Wildlife</a>
+    </div>
+  </div>
+  <div class="hero-scroll-hint"><span></span></div>
+</section>
+
+<!-- STATS -->
+<section class="stats-strip">
+  <div class="stats-container">
+    <div class="stat"><span class="stat-num">50K+</span><span class="stat-label">Happy Travelers</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">120+</span><span class="stat-label">Destinations</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">4.9★</span><span class="stat-label">Average Rating</span></div>
+    <div class="stat-divider"></div>
+    <div class="stat"><span class="stat-num">24/7</span><span class="stat-label">Support</span></div>
+  </div>
+</section>
+
+<!-- SUCCESS MESSAGE -->
+<% if(success) { %>
+  <div class="toast-success"><i class="fas fa-check-circle"></i> <%= success %></div>
+<% } %>
+
+<!-- FEATURED TOURS -->
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-eyebrow">Handpicked for You</p>
+      <h2>Featured <em>Tours</em></h2>
+      <p class="section-sub">Our most loved experiences, curated by travel experts</p>
+    </div>
+
+    <% if(tours.length === 0) { %>
+      <div class="empty-box">
+        <i class="fas fa-map-marked-alt"></i>
+        <h3>No tours yet</h3>
+        <p>Seed the database to get started</p>
+        <a href="/seed" class="btn-primary">Add Sample Tours</a>
+      </div>
+    <% } else { %>
+      <div class="tours-grid">
+        <% tours.forEach(tour => { %>
+        <div class="tour-card">
+          <div class="tc-img-wrap">
+            <img src="<%= tour.image %>" alt="<%= tour.name %>" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1488085061387-422e29b40080?w=800'"/>
+            <div class="tc-overlay"></div>
+            <span class="tc-category"><%= tour.category %></span>
+            <% if(tour.featured){ %><span class="tc-featured">⭐ Featured</span><% } %>
+            <div class="tc-quick-info">
+              <span><i class="fas fa-clock"></i> <%= tour.duration %> Days</span>
+              <span><i class="fas fa-users"></i> Max <%= tour.maxGroupSize %></span>
+            </div>
+          </div>
+          <div class="tc-body">
+            <div class="tc-rating">
+              <% for(let i=0;i<5;i++) { %><i class="fas fa-star<%= i < Math.floor(tour.rating) ? '' : '-half-alt' %>"></i><% } %>
+              <span><%= tour.rating %> (<%= tour.totalReviews %>)</span>
+            </div>
+            <h3><%= tour.name %></h3>
+            <p class="tc-dest"><i class="fas fa-map-marker-alt"></i> <%= tour.destination %></p>
+            <p class="tc-desc"><%= tour.description.substring(0,90) %>...</p>
+            <div class="tc-footer">
+              <div class="tc-price">
+                <span class="price-from">From</span>
+                <span class="price-val">₹<%= tour.price.toLocaleString('en-IN') %></span>
+                <span class="price-per">/person</span>
+              </div>
+              <a href="/tours/<%= tour._id %>" class="btn-card">View Tour <i class="fas fa-arrow-right"></i></a>
+            </div>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+      <div class="section-cta">
+        <a href="/tours" class="btn-outline-lg">Explore All Tours <i class="fas fa-long-arrow-alt-right"></i></a>
+      </div>
+    <% } %>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="why-us">
+  <div class="container">
+    <div class="section-head light">
+      <p class="section-eyebrow">Why WanderVista</p>
+      <h2>Travel With <em>Confidence</em></h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>100% Safe & Secure</h3>
+        <p>Verified operators, secure bookings, and full transparency on every package.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-tag"></i></div>
+        <h3>Best Price Guarantee</h3>
+        <p>We match any price. No hidden fees, no surprises — just transparent pricing.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-headset"></i></div>
+        <h3>24/7 Expert Support</h3>
+        <p>Our travel experts are always on call — before, during, and after your trip.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon"><i class="fas fa-star"></i></div>
+        <h3>Curated Experiences</h3>
+        <p>Every tour is hand-tested by our team. Only the best make our catalog.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <div class="cta-banner-bg"></div>
+  <div class="container cta-content">
+    <h2>Your Dream Trip is One Click Away</h2>
+    <p>Join 50,000+ travelers who trust WanderVista for their journeys</p>
+    <div class="cta-btns">
+      <a href="/tours" class="btn-primary btn-lg">Explore Tours</a>
+      <% if(!currentUser){ %>
+        <a href="/auth/register" class="btn-outline-light btn-lg">Create Free Account</a>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
